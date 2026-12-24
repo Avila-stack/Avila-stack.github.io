@@ -78,11 +78,11 @@ h1,h2,h3{font-family:P2,monospace;font-weight:400;line-height:1.5}
  <p>Olá! Sou desenvolvedor, estudante de Ciência da Computação e entusiasta de jogos.</p>
  <div class="bts" id="voltar" hidden><button>Voltar ao jogo</button></div>
  <section data-fase="Fora do código"><h2>Fora do código</h2>
-  <article data-i="controle"><h3>Jogos</h3><p>Gosto de aprender as regras, errar e tentar de novo até passar de fase.</p></article>
-  <article data-i="fone"><h3>Música</h3><p>Fone no ouvido e o dia anda melhor. Repare no meu bonequinho.</p></article>
-  <article data-i="bola"><h3>Esporte</h3><p>Movimentar o corpo ajuda a cabeça. E evolução, ali, também vem de repetir.</p></article>
-  <article data-i="filme"><h3>Filmes e séries</h3><p>Uma boa história me ganha, seja em duas horas ou em várias temporadas.</p></article>
-  <article data-i="pilha"><h3>Livros</h3><p>Gosto de entrar em outros mundos pelas páginas e voltar com ideias novas.</p></article></section>
+  <article data-i="controle"><h3>Jogos</h3><p>Vou do soulslike que castiga ao arcade rapidinho. Curto FPS e partida competitiva, mas paro tudo por um bom modo história.</p></article>
+  <article data-i="fone"><h3>Música</h3><p>Escuto de tudo, todos os estilos mesmo. O fone é sempre o mesmo, a playlist nunca é.</p></article>
+  <article data-i="bola"><h3>Esporte</h3><p>Vôlei, futsal, basquete, tênis de mesa: tendo bola, estou dentro. Musculação completa a rotina, e a velocidade eu deixo para a Fórmula 1.</p></article>
+  <article data-i="filme"><h3>Filmes e séries</h3><p>Suspense, terror e ficção me prendem no sofá. Ação e comédia entram para equilibrar.</p></article>
+  <article data-i="pilha"><h3>Livros</h3><p>Na leitura sigo a mesma linha: suspense, thriller e ficção. O “só mais um capítulo” nunca é só um.</p></article></section>
  <section data-fase="Meu caminho"><h2>Meu caminho</h2>
   <article data-i="cabo"><h3>Comecei pelos cabos</h3><p>Meu primeiro contato profissional com tecnologia foi em redes e manutenção. Quando algo para, sempre tem alguém esperando do outro lado.</p></article>
   <article data-i="codigo"><h3>Fui para o código</h3><p>Troquei a infraestrutura pelo desenvolvimento. Hoje trabalho com interfaces, APIs e bancos de dados.</p></article>
@@ -117,17 +117,13 @@ const pinta=(l)=>{const w=l[0].length,c=document.createElement("canvas");c.width
 const contorno=(c,cor)=>{const o=document.createElement("canvas");o.width=c.width+2;o.height=c.height+2;const g=o.getContext("2d");[[0,1],[2,1],[1,0],[1,2]].forEach(([x,y])=>g.drawImage(c,x,y));g.globalCompositeOperation="source-in";g.fillStyle=cor;g.fillRect(0,0,99,99);g.globalCompositeOperation="source-over";g.drawImage(c,1,1);return o};
 const pisca=CAB.map((r,i)=>i===10?r.replace(/xex/g,"xxx"):r);
 /* camadas que o boneco ganha pelo caminho e não perde mais */
-const TEM={controle:0,fone:0,bola:0,filme:0,pilha:0,mochila:0,livro:0},EX=10,EY=3;
+const TEM={controle:0,fone:0,bola:0,filme:0,pilha:0},EX=10,EY=3;
 const MAO={p:[2,24,13,24],a:[1,24,15,23],u:[0,18,15,18]};
 const monta=(t,p,cab)=>{const c=document.createElement("canvas");c.width=18+EX*2;c.height=32+EY;const g=c.getContext("2d");g.translate(EX,EY);
  const q=(x,y,w,h,k)=>{g.fillStyle=C[k];g.fillRect(x,y,w,h)};const[bx,by,fx,fy]=MAO[t];
- if(TEM.mochila){q(-4,10,6,9,"n");q(-3,11,5,7,"i");q(-1,14,2,2,"c");
-  if(TEM.livro){q(-7,12,2,6,"m");q(-7,13,2,1,"a");q(-5,13,1,5,"r");q(-8,11,1,7,"n");q(-7,11,2,1,"n")}
-  q(-7,18,10,10,"n");q(-6,18,9,9,"o");q(-6,18,9,1,"a");q(-5,22,5,4,"t");q(-4,23,3,1,"a")}
  g.drawImage(pinta([...cab,...TOR[t],...PER[p]]),0,0);
- if(TEM.mochila){if(t==="u")q(5,18,1,5,"o");else{q(5,18,1,5,"o");q(4,22,1,2,"o")}}
  if(TEM.bola){if(t==="u"){q(13,19,3,1,"a");q(12,20,3,1,"a")}else{q(11,20,3,2,"a");q(12,20,1,2,"r")}}
- if(TEM.fone){q(5,-1,9,2,"r");q(3,0,2,2,"r");q(14,0,1,2,"r");q(2,2,1,6,"r");q(15,2,1,6,"r");q(1,8,3,5,"n");q(1,9,2,3,"r");q(15,8,2,4,"r")}
+ if(TEM.fone){q(5,-1,9,2,"z");q(3,0,2,2,"z");q(14,0,1,2,"z");q(2,2,1,6,"z");q(15,2,1,6,"z");q(1,8,3,5,"n");q(1,9,2,3,"z");q(15,8,2,4,"z")}
  if(TEM.filme){q(4,9,12,1,"c");q(4,10,5,3,"c");q(10,10,6,3,"c");q(9,10,1,1,"c");q(5,10,3,2,"r");q(11,10,4,2,"z")}
  if(TEM.pilha){q(bx-3,by-3,6,7,"n");q(bx-2,by-3,5,6,"m");q(bx+2,by-3,1,6,"c");q(bx-1,by-1,2,1,"a");q(bx,by+1,2,1,"s")}
  if(TEM.controle){const x=fx-2,y=fy-1;q(x,y,8,3,"l");q(x,y+3,2,1,"l");q(x+6,y+3,2,1,"l");q(x+1,y+1,2,1,"c");q(x+5,y,1,1,"a");q(x+6,y+1,1,1,"r");q(fx-1,fy+1,2,1,"s")}
@@ -136,7 +132,7 @@ const POSE={parado:["p","p"],pisca:["p","p",pisca],a:["a","a"],b:["p","b"],pulo:
 const veste=()=>{for(const k in POSE)G[k]=monta(POSE[k][0],POSE[k][1],POSE[k][2]||CAB)};veste();
 /* ---------- itens 14x14 ---------- */
 const IC={controle:["..............","..............","..............","...llllllll...","..llllllllll..",".llcllllllrll.",".lcccllllalll.",".llcllllllzll.","llllllllllllll","llll......llll","lll........lll",".l..........l.","..............",".............."],
-fone:["....rrrrrr....","...rr....rr...","..rr......rr..",".rr........rr.",".r..........r.",".r..........r.","cc..........cc","ccr........rcc","ccr........rcc","ccr........rcc","cc..........cc","..............","..............",".............."],
+fone:["....zzzzzz....","...zz....zz...","..zz......zz..",".zz........zz.",".z..........z.",".z..........z.","cc..........cc","ccz........zcc","ccz........zcc","ccz........zcc","cc..........cc","..............","..............",".............."],
 bola:["....cccccc....","..cccnnnnccc..",".cccccnncccccc",".ccccccccccccc","cnccccnncccccn","cnncccnnnnccnn","cnnccnnnnnccnn","cnccccnnnnccnn","ccccccccccccc.",".cccccccccccc.",".ccnncccnnccc.","..cnnnccnnnc..","....cccccc....",".............."],
 pilha:["..............","..............","..rrrrrrrrr...","..rccccccccr..","..rrrrrrrrr...",".zzzzzzzzzz...",".zccccccccccz.",".zzzzzzzzzz...","...aaaaaaaaaa.","..acccccccca..","...aaaaaaaaaa.","..............","..............",".............."],
 filme:["cc..cc..cc..cc",".cc..cc..cc..c","cccccccccccccc","oooooooooooooo","ooooocoooooooo","oooooccooooooo","ooooocccoooooo","oooooccccooooo","ooooocccoooooo","oooooccooooooo","ooooocoooooooo","oooooooooooooo","..............",".............."],
@@ -219,7 +215,7 @@ const passo=()=>{tq++;
   if(!fechou&&P.chao&&P.x>FIMX-50)final();else for(const p of portas)if(!p.visto&&Math.abs(p.x-P.x)<9&&P.chao){p.visto=true;alvo=null;abre(p.n?"GitHub":"LinkedIn",p.n?"Aqui fica o que eu construo e estudo.":"Aqui dá para falar comigo e acompanhar minha trajetória.",[link(p.n)])}
   for(const p of portas)if(Math.abs(p.x-P.x)>26)p.visto=false;
  }
- const f=faseDe(P.x);if(f!==faseAtual){if(faseAtual>=0)cartaz=calmo?0:46;faseAtual=f;if(f===2&&!TEM.mochila){TEM.mochila=1;veste();festa(P.x,CHAO-20,14)}$("#fase").textContent=fases[f].n;if(f)toca([392,.1],[523,.18,.1])}
+ const f=faseDe(P.x);if(f!==faseAtual){if(faseAtual>=0)cartaz=calmo?0:46;faseAtual=f;$("#fase").textContent=fases[f].n;if(f)toca([392,.1],[523,.18,.1])}
  if(cartaz)cartaz--;
  const c=Math.max(-20,Math.min(MUNDO-W+10,P.x-W*.42));cam+=(c-cam)*.12;
  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.09;return--p.t>0});insetos.forEach(b=>b.msg&&b.msg--)};
